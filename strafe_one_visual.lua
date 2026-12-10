@@ -9,12 +9,12 @@ local pg = player:WaitForChild('PlayerGui')
 local old = pg:FindFirstChild('strafe_one_visual')
 if old then old:Destroy() end
 local C = {
-    bg = Color3.fromRGB(20,20,20), header = Color3.fromRGB(17,17,17),
+    bg = Color3.fromRGB(20,20,20), header = Color3.fromRGB(20,20,20),
     section = Color3.fromRGB(28,28,28), edge = Color3.fromRGB(37,37,37),
     field = Color3.fromRGB(31,31,31), check = Color3.fromRGB(32,32,32),
-    text = Color3.fromRGB(128,128,128), muted = Color3.fromRGB(79,79,79),
+    text = Color3.fromRGB(128,128,128), muted = Color3.fromRGB(97,97,97),
     bright = Color3.fromRGB(181,181,181), accent = Color3.fromRGB(177,194,218),
-    white = Color3.fromRGB(245,245,245)
+    white = Color3.fromRGB(255,255,255)
 }
 local function make(class, parent, props)
     local o = Instance.new(class)
@@ -28,47 +28,95 @@ end
 local function round(o,r) make('UICorner',o,{CornerRadius=UDim.new(0,r or 2)}) end
 local function stroke(o,col,th) return make('UIStroke',o,{Color=col or C.edge,Thickness=th or 1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border}) end
 local function label(parent,text,x,y,w,h,col,size,z)
-    return make('TextLabel',parent,{Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundTransparency=1,Text=text,TextColor3=col or C.text,Font=Enum.Font.Arial,TextSize=size or 10,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=z or 3})
+    return make('TextLabel',parent,{Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundTransparency=1,Text=text,TextColor3=col or C.text,Font=Enum.Font.Arial,TextSize=size or 9,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=z or 3})
 end
 local function button(parent,text,x,y,w,h,col,bg,z)
-    return make('TextButton',parent,{Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundColor3=bg or C.bg,BackgroundTransparency=bg and 0 or 1,BorderSizePixel=0,Text=text,TextColor3=col or C.text,TextSize=10,Font=Enum.Font.Arial,AutoButtonColor=false,ZIndex=z or 4})
+    return make('TextButton',parent,{Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundColor3=bg or C.bg,BackgroundTransparency=bg and 0 or 1,BorderSizePixel=0,Text=text,TextColor3=col or C.text,TextSize=9,Font=Enum.Font.Arial,AutoButtonColor=false,ZIndex=z or 4})
 end
 local function box(parent,text,x,y,w,h,z)
-    local b=make('TextBox',parent,{Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundColor3=C.field,BorderSizePixel=0,Text=text,TextColor3=C.bright,Font=Enum.Font.Arial,TextSize=10,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,ZIndex=z or 4})
+    local b=make('TextBox',parent,{Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundColor3=C.field,BorderSizePixel=0,Text=text,TextColor3=C.bright,Font=Enum.Font.Arial,TextSize=9,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,ZIndex=z or 4})
     make('UIPadding',b,{PaddingLeft=UDim.new(0,4),PaddingRight=UDim.new(0,4)})
     return b
 end
 local gui=make('ScreenGui',pg,{Name='strafe_one_visual',ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=999,ZIndexBehavior=Enum.ZIndexBehavior.Global})
 local root=make('Frame',gui,{Name='Window',Size=UDim2.fromOffset(494,306),Position=UDim2.fromOffset(0,0),BackgroundColor3=C.bg,BorderSizePixel=0,Active=true,ZIndex=2})
-round(root,5); stroke(root,Color3.fromRGB(38,42,46),1)
+round(root,5); stroke(root,Color3.fromRGB(35,42,51),1)
 local scale=make('UIScale',root,{Scale=1})
 local header=rect(root,4,4,486,25,C.header,3); round(header,3)
-local brand=label(header,'strafe.one',34,0,85,24,C.accent,10,5); brand.Font=Enum.Font.ArialBold
--- Hand-drawn rabbit silhouette, no external asset IDs.
+local brand=label(header,'strafe.one',34,0,85,24,C.accent,9,5); brand.Font=Enum.Font.ArialBold
+-- Silhouette traced from the supplied original screenshot; contiguous runs, no emoji or asset dependency.
 local bunny={
-    '000010000000',
-    '000011001000',
-    '000011011000',
-    '000111110000',
-    '000111111000',
-    '000011111100',
-    '000111111000',
-    '001111110000',
-    '011111111000',
-    '111111111100',
-    '011111111110',
-    '001111111110'
-}
+    '0000000000000000000000',
+    '0000000100011000000000',
+    '0000000111111100000000',
+    '0000000111111110000000',
+    '0000000011111110000000',
+    '0000000011111110000000',
+    '0000000001111111000000',
+    '0000000000111111000000',
+    '0000000000001111110000',
+    '0000000010111111111000',
+    '0000011111111111111000',
+    '0000111111111111111000',
+    '0001111111111111111000',
+    '0001111111111111111000',
+    '0011111111111111100000',
+    '0011111111111110000000',
+    '0011111111111110000000',
+    '0011111111111111000000',
+    '0001111111100011000000',
+    '0000000000000000000000',
+ }
 for y,line in ipairs(bunny) do
-    for x=1,#line do
-        if line:sub(x,x)=='1' then rect(header,11+(x-1)*1.45,2+(y-1)*1.45,1.55,1.55,C.accent,5) end
+    local x=1
+    while x<=#line do
+        if line:sub(x,x)=='1' then
+            local start=x
+            repeat x=x+1 until x>#line or line:sub(x,x)~='1'
+            rect(header,10+start-1,1+y-1,x-start,1,C.accent,5)
+        else x=x+1 end
+    end
+end
+-- Geometric monochrome icons (avoid Roblox emoji/fallback glyphs).
+local function segment(p,x1,y1,x2,y2,col,z,width)
+    local dx,dy=x2-x1,y2-y1
+    local len=math.sqrt(dx*dx+dy*dy)
+    local t=rect(p,(x1+x2-len)/2,(y1+y2-(width or 1))/2,len,width or 1,col,z)
+    t.Rotation=math.deg(math.atan2(dy,dx))
+    return t
+end
+local function path(p,pts,col,z,width)
+    for i=1,#pts-1 do segment(p,pts[i][1],pts[i][2],pts[i+1][1],pts[i+1][2],col,z,width) end
+end
+local function ring(p,x,y,r,col,z)
+    local o=rect(p,x-r,y-r,r*2,r*2,col,z); o.BackgroundTransparency=1; round(o,r); stroke(o,col,1); return o
+end
+local function drawIcon(p,name,x,y,col,z)
+    local f=rect(p,x,y,12,12,C.bg,z); f.BackgroundTransparency=1
+    local function l(a,b,c,d,w) segment(f,a,b,c,d,col,z+1,w or 1) end
+    local function poly(pts) path(f,pts,col,z+1,1) end
+    if name=='enemy' then
+        l(2,2,10,10,1.4); l(10,2,2,10,1.4); l(1,7,5,11); l(7,11,11,7)
+    elseif name=='team' then
+        poly({{6,1},{10,3},{10,7},{9,9},{6,11},{3,9},{2,7},{2,3},{6,1}})
+    elseif name=='world' or name=='gear' then
+        local r=name=='gear' and 3.2 or 2.5; ring(f,6,6,r,col,z+1)
+        for i=0,7 do local a=i*math.pi/4; local ca,sa=math.cos(a),math.sin(a); l(6+ca*(r+1),6+sa*(r+1),6+ca*5,6+sa*5) end
+    elseif name=='local' or name=='agents' then
+        ring(f,6,3,2,col,z+1); poly({{2,11},{2,9},{4,7},{8,7},{10,9},{10,11}})
+    elseif name=='weapons' then
+        poly({{1,3},{11,3},{11,5},{7,5},{6,9},{3,9},{4,5},{1,5},{1,3}})
+    elseif name=='knives' then
+        l(2,10,9,3,1.5); poly({{5,4},{11,1},{9,7},{5,8}}); l(2,6,6,10)
+    elseif name=='gloves' then
+        poly({{2,10},{2,5},{4,5},{4,2},{6,2},{6,5},{7,2},{9,3},{10,7},{8,11},{4,11},{2,10}})
+    else
+        poly({{1,3},{11,3},{11,10},{1,10},{1,3}}); l(1,6,11,6)
     end
 end
 local body=rect(root,8,33,478,264,C.bg,3)
 local resize=button(root,'',478,290,15,15,nil,nil,25)
-for i=0,2 do
-    local d=rect(resize,5+i*3,7-i*3,1,7+i*2,Color3.fromRGB(61,65,69),26); d.Rotation=45
-end
+segment(resize,4,12,12,4,Color3.fromRGB(60,64,68),26,1)
 local state, defaults, profiles = {}, {}, {}
 local connections={}
 local function connect(signal,fn) local c=signal:Connect(fn); table.insert(connections,c); return c end
@@ -105,7 +153,7 @@ end
 local function section(parent,x,y,w,name)
     local p=rect(parent,x,y,w,17,C.section,4)
     rect(p,0,0,2,17,C.accent,5)
-    label(p,name,6,0,w-8,17,C.bright,10,5)
+    label(p,name,6,0,w-8,17,C.bright,9,5)
     return p
 end
 local function plain(parent,text,x,y,w,h,cb,z)
@@ -117,8 +165,8 @@ local function plain(parent,text,x,y,w,h,cb,z)
 end
 local function color3(v) return Color3.fromRGB(v[1],v[2],v[3]) end
 local function colorswatch(parent,k,x,y,default)
-    local v=get(k,default or {245,245,245})
-    local b=button(parent,'',x,y,17,10,nil,color3(v),7); round(b,2); stroke(b,Color3.fromRGB(70,70,70))
+    local v=get(k,default or {255,255,255})
+    local b=button(parent,'',x,y,17,9,nil,color3(v),7); round(b,1); stroke(b,Color3.fromRGB(60,60,60),.5)
     b.Activated:Connect(function()
         if popup and popup.Name==k then closePopup(); return end
         local p=popAt(b,155,111); p.Name=k
@@ -147,7 +195,7 @@ local function colorswatch(parent,k,x,y,default)
                 end
             end)
         end
-        plain(p,'white',7,84,44,17,function() state[k]={245,245,245}; refreshColor() end,44)
+        plain(p,'white',7,84,44,17,function() state[k]={255,255,255}; refreshColor() end,44)
         plain(p,'reset',55,84,44,17,function() state[k]=deep(defaults[k]); refreshColor() end,44)
         plain(p,'ok',103,84,44,17,closePopup,44)
         refreshColor()
@@ -160,7 +208,7 @@ local function keybind(parent,k,x,y,w,default)
     return b
 end
 local function gear(parent,k,x,y)
-    local b=button(parent,'⚙',x,y,13,13,C.muted,C.field,7); round(b,2)
+    local b=button(parent,'',x,y,12,12,C.muted,C.field,7); round(b,2); drawIcon(b,'gear',0,0,C.muted,8)
     b.Activated:Connect(function()
         local p=popAt(b,118,66)
         label(p,'display options',6,3,106,14,C.bright,10,41)
@@ -172,13 +220,13 @@ local function gear(parent,k,x,y)
 end
 local function toggle(parent,k,text,x,y,w,opts)
     opts=opts or {}; local enabled=get(k,opts.default or false)
-    local check=rect(parent,x,y+3,9,9,C.check,5); round(check,1); stroke(check,Color3.fromRGB(40,40,40))
+    local check=rect(parent,x,y+3,9,9,C.check,5); round(check,1); stroke(check,Color3.fromRGB(42,42,42),.5)
     local dot=rect(check,2,2,5,5,C.accent,6); dot.Visible=enabled
-    local title=label(parent,text,x+15,y,w-18,15,enabled and C.bright or C.muted,10,5)
+    local title=label(parent,text,x+15,y,w-18,15,enabled and C.bright or C.muted,9,5)
     local endx=x+w
-    if opts.gear then endx=endx-14; gear(parent,k,endx,y+1) end
+    if opts.gear then endx=endx-14; gear(parent,k,endx,y+1) elseif opts.colors and opts.alignGear then endx=endx-14 end
     if opts.colors then
-        for i=opts.colors,1,-1 do endx=endx-23; colorswatch(parent,k..'.color'..i,endx,y+3,opts.palette and opts.palette[i]) end
+        for i=opts.colors,1,-1 do endx=endx-22; colorswatch(parent,k..'.color'..i,endx,y+3,opts.palette and opts.palette[i]) end
     end
     if opts.key then endx=endx-35; keybind(parent,k..'.key',endx,y+1,34,opts.bind) end
     title.Size=UDim2.fromOffset(math.max(10,endx-x-17),15)
@@ -203,11 +251,11 @@ local function dropdown(parent,k,x,y,w,choices,default)
 end
 local function slider(parent,k,text,x,y,w,min,max,default,step)
     step=step or 1; get(k,default)
-    label(parent,text,x,y,w,13,C.text,10,5)
+    label(parent,text,x,y,w,13,C.text,9,5)
     local track=rect(parent,x,y+15,w,2,C.edge,5)
     local fill=rect(track,0,0,0,2,C.accent,6)
     local knob=rect(parent,x,y+13,3,6,C.bright,7); round(knob,1)
-    local val=label(parent,'',x,y+19,w,13,C.bright,10,5)
+    local val=label(parent,'',x,y+19,w,13,C.bright,9,5)
     local hit=button(parent,'',x,y+10,w,15,nil,nil,8)
     local function draw()
         local f=(state[k]-min)/(max-min)
@@ -236,8 +284,8 @@ local function side(items,icons,width)
         local y=(i-1)*24; local selected=sub[active]==name
         local b=button(body,'',0,y,width,19,nil,selected and C.section or nil,5)
         if selected then rect(b,0,0,1,19,C.accent,6) end
-        label(b,icons[i],8,0,15,19,selected and C.bright or C.muted,12,6)
-        label(b,name,25,0,width-26,19,selected and C.bright or C.muted,10,6)
+        drawIcon(b,name,9,3,selected and C.bright or C.muted,6)
+        label(b,name,25,0,width-26,19,selected and C.bright or C.muted,9,6)
         b.Activated:Connect(function() sub[active]=name; render() end)
     end
 end
@@ -246,10 +294,10 @@ local function visual()
     local cat=sub.visual; local prefix='visual.'..cat..'.'
     section(body,81,0,194,cat=='enemy' and 'enemy esp' or cat=='team' and 'team esp' or cat=='world' and 'world esp' or 'local visuals')
     section(body,281,0,197,cat=='enemy' and 'enemy chams' or cat=='team' and 'team chams' or cat=='world' and 'world options' or 'local chams')
-    local function a(k,t,i,o) toggle(body,prefix..k,t,87,22+(i-1)*19,185,o) end
-    local function b(k,t,i,o) toggle(body,prefix..k,t,287,22+(i-1)*19,188,o) end
+    local function a(k,t,i,o) toggle(body,prefix..k,t,87,22+(i-1)*19,187,o) end
+    local function b(k,t,i,o) toggle(body,prefix..k,t,287,22+(i-1)*19,190,o) end
     if cat=='enemy' or cat=='team' then
-        a('enable','enable esp',1); a('box','box',2,{colors=2}); a('health','health bar',3,{colors=2,gear=true}); a('armor','armor bar',4,{colors=2,gear=true}); a('name','name',5,{colors=1,gear=true}); a('weapon','weapon',6,{colors=1}); a('distance','distance',7,{colors=1,gear=true}); a('bones','bones',8,{colors=2})
+        a('enable','enable esp',1); a('box','box',2,{colors=2}); a('health','health bar',3,{colors=2,gear=true}); a('armor','armor bar',4,{colors=2,gear=true}); a('name','name',5,{colors=1,gear=true}); a('weapon','weapon',6,{colors=1,gear=true}); a('distance','distance',7,{colors=1,gear=true}); a('bones','bones',8,{colors=2})
         b('chams','enable chams',1,{colors=2,gear=true}); b('glow','enable glow',2,{colors=1})
     elseif cat=='world' then
         a('enable','enable esp',1); a('weapons','dropped weapons',2,{colors=1}); a('grenades','grenades',3,{colors=1}); a('bomb','bomb',4,{colors=1}); a('projectiles','projectiles',5,{colors=1})
@@ -266,7 +314,7 @@ local function aimbot()
     for i,r in ipairs(rows) do toggle(s,'aim.'..r[1],r[2],5,(i-1)*18,218,r[3]) end
     slider(s,'aim.fov','fov',5,127,218,0,180,6,.1); slider(s,'aim.smooth','smoothing',5,164,218,0,30,4,.1)
     section(s,0,202,227,'recoil control'); toggle(s,'aim.rcs','enable recoil control',5,224,218); slider(s,'aim.rcsx','horizontal',5,244,218,0,100,50,1); slider(s,'aim.rcsy','vertical',5,278,218,0,100,50,1)
-    dropdown(body,'aim.hitbox',244,22,158,{'None','head','neck','chest','stomach','pelvis'},'None'); label(body,'hitbox',407,22,68,13,C.text,10,5)
+    dropdown(body,'aim.hitbox',244,22,158,{'None','head','neck','chest','stomach','pelvis'},'None'); label(body,'hitbox',407,22,68,13,C.text,9,5)
     section(body,239,42,239,'triggerbot'); toggle(body,'aim.trigger','enable triggerbot',245,62,228,{key=true}); slider(body,'aim.delay','delay (ms)',245,85,226,0,250,50,1); slider(body,'aim.chance','hitchance',245,124,226,0,100,50,1)
 end
 local function misc()
@@ -274,7 +322,7 @@ local function misc()
     local move={{'bhop','bhop',{default=true}},{'edgejump','edge jump',{key=true}},{'edgebug','edge bug',{key=true}},{'longjump','long jump',{key=true}},{'minijump','mini jump',{key=true}},{'ladder','fast ladder',{key=true}},{'jumpbug','jump bug',{key=true}},{'pixelsurf','pixelsurf',{key=true}}}
     for i,r in ipairs(move) do toggle(body,'misc.'..r[1],r[2],5,21+(i-1)*18,224,r[3]) end
     local s=scroll(body,239,19,239,244,293)
-    local opts={{'velocity','velocity indicator',{colors=2,palette={{245,245,245},{77,77,77}}}},{'keyind','keybind indicator',{colors=2,palette={{245,245,245},{43,211,52}}}},{'keystrokes','keystrokes',{colors=1}},{'keylist','keybind list'},{'spec','spectator list'},{'practice','practice'},{'pixel','pixelsurf helper',{colors=1}},{'watermark','watermark',{default=true}},{'accent','custom menu accent',{colors=1,palette={{177,194,218}}}},{'menu','custom menu key',{key=true,bind='ins'}}}
+    local opts={{'velocity','velocity indicator',{colors=2,palette={{255,255,255},{77,77,77}}}},{'keyind','keybind indicator',{colors=2,palette={{255,255,255},{43,211,52}}}},{'keystrokes','keystrokes',{colors=1}},{'keylist','keybind list'},{'spec','spectator list'},{'practice','practice'},{'pixel','pixelsurf helper',{colors=1}},{'watermark','watermark',{default=true}},{'accent','custom menu accent',{colors=1,palette={{177,194,218}}}},{'menu','custom menu key',{key=true,bind='ins'}}}
     for i,r in ipairs(opts) do toggle(s,'misc.'..r[1],r[2],5,(i-1)*18,229,r[3]) end
     section(s,0,184,234,'removals')
     for i,v in ipairs({'remove smoke','remove flash','remove scope','remove fog','remove shadows'}) do toggle(s,'misc.removal.'..v,v,5,204+(i-1)*17,224) end
@@ -299,11 +347,11 @@ local function skins()
         s.CanvasSize=UDim2.fromOffset(0,n*13)
     end
     search:GetPropertyChangedSignal('Text'):Connect(function() state['skins.search.'..cat]=search.Text; redrawList() end); redrawList()
-    if chosenWeapon=='' or not table.find(list,chosenWeapon) then label(body,'select a weapon on the left',278,43,190,15,C.muted,10,5); return end
+    if chosenWeapon=='' or not table.find(list,chosenWeapon) then label(body,'select a weapon on the left',278,43,190,15,C.muted,9,5); return end
     local p='skins.'..cat..'.'..chosenWeapon..'.'
-    label(body,chosenWeapon,264,22,207,17,C.bright,10,5)
+    label(body,chosenWeapon,264,22,207,17,C.bright,9,5)
     toggle(body,p..'enabled','enable skin',264,43,207)
-    label(body,'finish',264,64,65,14,C.text,10,5); dropdown(body,p..'finish',329,64,141,{'Default','Doppler','Fade','Marble Fade','Slaughter','Case Hardened','Crimson Web','Vanilla'},'Default')
+    label(body,'finish',264,64,65,14,C.text,9,5); dropdown(body,p..'finish',329,64,141,{'Default','Doppler','Fade','Marble Fade','Slaughter','Case Hardened','Crimson Web','Vanilla'},'Default')
     slider(body,p..'wear','wear',264,86,206,0,1,.05,.01); slider(body,p..'seed','pattern seed',264,124,206,0,1000,0,1)
     toggle(body,p..'stattrak','stattrak',264,164,205)
     local tag=box(body,get(p..'name',''),264,185,206,15); tag.PlaceholderText='name tag'; tag.FocusLost:Connect(function() state[p..'name']=tag.Text end)
@@ -321,7 +369,7 @@ local function settings()
         b.Activated:Connect(function() currentProfile=name; render() end)
     end
     local nameBox=box(body,currentProfile~='' and currentProfile or get('config.name','cfg1337'),5,201,220,15)
-    local status=label(body,'',5,237,220,15,C.muted,10,5)
+    local status=label(body,'',5,237,220,15,C.muted,9,5)
     local function name() return nameBox.Text:match('^%s*(.-)%s*$') end
     plain(body,'save',5,220,69,14,function() local n=name(); if n~='' then profiles[n]=deep(state); currentProfile=n; render() end end)
     plain(body,'load',78,220,69,14,function() local n=currentProfile~='' and currentProfile or name(); if profiles[n] then state=deep(profiles[n]); render() else status.Text='no saved profile' end end)
@@ -342,13 +390,18 @@ for i,name in ipairs(tabs) do
     tabButtons[name]={b=b,line=line}
     b.Activated:Connect(function() active=name; render() end); tx=tx+w
 end
-local function viewport() local cam=workspace.CurrentCamera; return cam and cam.ViewportSize or Vector2.new(1280,720) end
+local function viewport()
+    local v=gui.AbsoluteSize
+    if v.X>0 and v.Y>0 then return v end
+    local cam=workspace.CurrentCamera; return cam and cam.ViewportSize or Vector2.new(1280,720)
+end
 local function setPosition(x,y)
     local v=viewport(); local s=scale.Scale
     root.Position=UDim2.fromOffset(math.clamp(x,0,math.max(0,v.X-494*s)),math.clamp(y,0,math.max(0,v.Y-306*s)))
 end
 local function initialPosition()
-    local v=viewport(); scale.Scale=math.min(1,v.X/494,v.Y/306); setPosition((v.X-494*scale.Scale)/2,(v.Y-306*scale.Scale)/2)
+    -- The source window covers 494/1423 of the screen width, not 494 Roblox logical pixels.
+    local v=viewport(); scale.Scale=math.min(v.X*(494/1423)/494,v.Y*(306/799)/306); setPosition((v.X-494*scale.Scale)/2,(v.Y-306*scale.Scale)/2)
 end
 initialPosition()
 local dragArea=button(header,'',0,0,210,25,nil,nil,9)
@@ -366,7 +419,7 @@ connect(UIS.InputChanged,function(i)
         if windowDrag.mode=='move' then setPosition(windowDrag.pos.X+delta.X,windowDrag.pos.Y+delta.Y)
         else
             local v=viewport(); local max=math.min(2.4,v.X/494,v.Y/306); local change=(delta.X*494+delta.Y*306)/(494*494+306*306)
-            scale.Scale=math.clamp(windowDrag.s+change,math.min(.7,max),max); setPosition(root.Position.X.Offset,root.Position.Y.Offset)
+            scale.Scale=math.clamp(windowDrag.s+change,math.min(.35,max),max); setPosition(root.Position.X.Offset,root.Position.Y.Offset)
         end
     elseif sliderDrag then sliderDrag(p) end
 end)
